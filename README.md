@@ -4,7 +4,11 @@
 
 Bộ công cụ tiếng Việt giúp hai bạn ước tính số bàn tiệc, dự trù chi phí và chốt số khách với nhà hàng.
 
-## Dùng ngay
+[**Tính bàn tiệc ngay**](https://ziulove-vn.github.io/ziulove-wedding-kit/) · [**Mở checklist 12 việc**](https://ziulove-vn.github.io/ziulove-wedding-kit/#checklist)
+
+![Giao diện Wedding Kit với ví dụ 192 khách](preview.webp)
+
+## Dùng ngoại tuyến
 
 1. Chọn **Code → Download ZIP**, giải nén rồi mở [index.html](index.html) bằng trình duyệt. Công cụ chạy ngoại tuyến.
 2. Thay số minh họa bằng số khách của **một buổi tiệc**. Tính theo số người, kể cả người đi cùng. Loại khách đã báo vắng.
@@ -28,6 +32,7 @@ Công cụ làm tròn lên số khách dự kiến trong nhóm chưa phản hồ
 
 ## Dữ liệu và góp ý
 
-Công cụ chỉ xử lý số liệu trong trình duyệt. Không cần tài khoản, không gửi dữ liệu đi và không tự đồng bộ với thiệp. Nếu dùng [Ziu Love](https://ziulove.com/), bạn có thể lấy số khách từ danh sách xác nhận tham dự rồi nhập vào đây.
+Công cụ lưu số liệu và dấu tích trên trình duyệt hiện tại nếu trình duyệt cho phép. Khi dùng máy chung, chọn **Nhập lại** và **Bỏ chọn tất cả** trước khi rời đi. Không cần tài khoản, không gửi dữ liệu đi và không tự đồng bộ với thiệp. Nếu dùng [Ziu Love](https://ziulove.com/), bạn có thể lấy số khách từ danh sách xác nhận tham dự rồi nhập vào đây.
 
 Khi báo lỗi trong Issues, hãy dùng số liệu giả lập. Tránh đăng danh sách khách, thông tin liên hệ hoặc đường dẫn thiệp riêng tư.
+

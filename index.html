@@ -1,43 +1,81 @@
 <!doctype html>
 <html lang="vi">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tính bàn tiệc cưới · Ziu Love</title>
-<style>
-*{box-sizing:border-box}body{background:#faf6ee;color:#38222c;font:16px/1.55 system-ui;margin:0}main{width:min(900px,92%);margin:36px auto}header,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #d9c9be;padding-bottom:15px}a{color:#85294a}header a{font:bold 26px Georgia;text-decoration:none}small,footer{font-size:14px}h1,h2,strong{font:normal  clamp(34px,5vw,52px) Georgia;margin:30px 0 8px}h2{font-size:24px;margin:0 0 16px}article{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0}section,aside{background:white;border-radius:20px;padding:clamp(18px,3vw,32px)}label{display:block;margin:0 0 14px;font-size:15px}input{display:block;width:100%;padding:10px;border:1px solid #d9c9be;border-radius:9px;font:inherit;font-weight:600;color:inherit;margin-top:4px}aside{background:#622039;color:#fff8ee}strong{display:block;color:#ffd8ba;margin:8px 0 14px}hr{border:0;border-top:1px solid #ffffff45;margin:18px 0}p{margin:8px 0}button{background:transparent;border:1px solid;border-radius:24px;color:inherit;padding:10px 18px;cursor:pointer;font:inherit;margin:8px 4px 0 0}button:hover{background:#ffffff20}footer{padding:10px 0}@media(max-width:680px){article{grid-template-columns:1fr}}@media print{button,footer{display:none}aside,strong{color:black;background:white}article{display:block}}
-</style>
-<main>
-<header><a href="https://ziulove.com/">Ziu Love</a><small>SỔ TAY NGÀY CƯỚI &nbsp; / &nbsp; 01</small></header>
-<h1>Mình cần đặt bao nhiêu bàn?</h1>
-<p>Nhập số người của một buổi tiệc. Tính cả người đi cùng và chỉ đếm mỗi khách một lần.</p>
-<article>
-<section><h2>Danh sách khách</h2>
-<form id="plan">
-<label>Đã xác nhận đến<input type="number" min="0" max="100000" value="168" required></label>
-<label>Chưa phản hồi<input type="number" min="0" max="100000" value="40" required></label>
-<label>Tỷ lệ dự kiến đến trong nhóm chưa phản hồi (%)<input type="number" min="0" max="100" value="60" required></label>
-<label>Số khách mỗi bàn<input type="number" min="1" max="100" value="10" required></label>
-<label>Số bàn dự phòng<input type="number" min="0" max="1000" value="1" required></label>
-<label>Giá một bàn (đồng)<input type="number" min="0" max="1000000000" value="4500000" required></label>
-<button type="reset">Khôi phục ví dụ</button></form></section>
-<aside><h2>Phương án đặt tiệc</h2>
-<div aria-live="polite" id="result"></div>
-<hr><small>Chi phí chỉ gồm tiền bàn. Hãy hỏi nhà hàng về phí giữ bàn dự phòng, đồ uống và các khoản phụ thu.</small><p><button onclick="window.print()">In / Lưu PDF</button></p>
-</aside></article>
-<footer><span>Dữ liệu chỉ dùng trong trang này, mất khi tải lại.</span><a href="https://ziulove.com/templates">Chọn mẫu thiệp cưới →</a></footer>
+<meta name="theme-color" content="#fff8f6">
+<meta name="description" content="Tính số bàn tiệc cưới, dự toán chi phí và theo dõi checklist chốt tiệc với nhà hàng. Dùng miễn phí ngay trên trình duyệt.">
+<title>Tính bàn tiệc và chi phí đám cưới | Ziu Love Wedding Kit</title>
+<link rel="icon" href="assets/ziulove-icon.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"/><path d="M2 20v-1a7 6 0 0 1 14 0v1M16 5a3 3 0 0 1 0 6m2 3q4 1 4 6"/></symbol>
+<symbol id="table" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><path d="M10 2h4m-4 20h4M2 10v4m20-4v4M4 6l2-2m12 0 2 2M4 18l2 2m12 0 2-2"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M5 4h14q2 0 2 2v14H3V6q0-2 2-2ZM6 9l1 1 2-2m-3 7 1 1 2-2m3-5h6m-6 6h6"/></symbol>
+<symbol id="print" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4m-12-3h12v7H6zM18 11h1"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 1 7M4 4v6h6"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<a href="https://ziulove.com/"><img width="136" height="30" src="assets/ziulove-logo.webp" alt="Ziu Love"></a>
+<nav aria-label="Công cụ"><a href="#tinh-ban" id="calcLink"><svg><use href="#table"/></svg>Tính bàn tiệc</a><a href="#checklist" id="listLink"><svg><use href="#list"/></svg>Checklist</a></nav>
+<a class="cta" href="https://ziulove.com/templates">Chọn mẫu thiệp <svg><use href="#arrow"/></svg></a>
+</div></header>
+<main class="wrap">
+<div class="intro"><div class="kicker">Sổ tay ngày cưới</div>
+<h1 id="title">Tính bàn tiệc cưới</h1>
+<p id="lead">Ước tính số bàn và chi phí cho một buổi tiệc.</p></div>
+<noscript>Vui lòng bật JavaScript để sử dụng công cụ.</noscript>
+<div id="planner">
+<div class="quick"><a href="#result" id="summary"></a></div>
+<div class="layout">
+<form id="inputs" class="card" novalidate>
+<div class="row"><h2><svg><use href="#people"/></svg>Khách mời</h2>
+<button type="reset" class="reset"><svg><use href="#reset"/></svg>Nhập lại</button></div>
+<div class="grid">
+<label>Đã xác nhận đến<span class="box"><input id="yes" inputmode="numeric" value="168" required><span>khách</span></span></label>
+<label>Chưa phản hồi<span class="box"><input id="waiting" inputmode="numeric" value="40" required><span>khách</span></span></label>
+</div>
+<label class="row" for="rate">Dự kiến đến trong nhóm chưa phản hồi <output id="percent">60%</output></label>
+<input type="range" id="rate" min="0" max="100" value="60">
+<div class="row scale"><span>0%</span><span id="rateHint"></span><span>100%</span></div>
+<hr>
+<h2><svg><use href="#table"/></svg>Bàn tiệc</h2>
+<div class="grid">
+<label>Khách mỗi bàn<span class="box"><input id="size" inputmode="numeric" value="10" required><span>người</span></span></label>
+<label>Bàn dự phòng<span class="box"><button type="button" aria-label="Bớt bàn dự phòng" data-d="-1">−</button><input id="extra" inputmode="numeric" value="1" required><button type="button" aria-label="Thêm bàn dự phòng" data-d="1">+</button></span></label>
+</div>
+<label>Giá mỗi bàn<span class="box"><input id="price" inputmode="numeric" value="4.500.000" required><span>VNĐ</span></span></label>
+<p id="error" role="alert"></p>
+<p class="note" id="hint">Số liệu mẫu · Thay bằng số khách thực tế, kể cả người đi cùng.</p>
+</form>
+<div class="right">
+<section id="result" class="card" aria-live="polite" aria-atomic="true">
+<h2>Phương án đặt tiệc</h2>
+<div class="hero"><div><div class="big"><b id="count"></b> bàn chính</div><div id="estimate"></div></div>
+<svg id="diagram" viewBox="-60 -60 120 120" aria-hidden="true"></svg></div>
+<div class="row"><span>Dự phòng</span><b id="reserve"></b></div>
+<div class="row"><span>Tổng sức chứa</span><b id="capacity"></b></div>
+<hr>
+<div class="row"><span>Tiền bàn chính</span><b id="base"></b></div>
+<div class="row"><span>Tiền bàn dự phòng</span><b id="more"></b></div>
+<div class="total">Nếu dùng hết bàn dự phòng<strong id="sum"></strong></div>
+<p id="scenario"></p>
+</section>
+<button class="action"><svg><use href="#print"/></svg>In / Lưu PDF</button>
+<p class="note">Chưa gồm đồ uống, phí giữ bàn và các phụ thu khác.</p>
+</div></div>
+<details><summary>Cách tính số bàn và chi phí</summary><p>Số khách dự kiến bằng số đã nhận lời cộng với số chưa phản hồi nhân tỷ lệ dự kiến đến. Làm tròn lên theo người, sau đó chia cho số chỗ mỗi bàn và làm tròn lên lần nữa.</p><p>Nếu tính riêng nhà trai và nhà gái, hãy tính từng bên rồi cộng số bàn. Chỉ cộng tiền bàn dự phòng theo số bàn thực mở và thỏa thuận với nhà hàng.</p></details>
+</div>
+<section id="tasks" hidden class="card">
+<div class="row"><h2 id="progress"></h2><button class="reset" id="clear">Bỏ chọn tất cả</button></div>
+<progress max="12" value="0" aria-label="Tiến độ"></progress>
+<div id="groups"></div>
+<button class="action"><svg><use href="#print"/></svg>In / Lưu PDF</button>
+</section>
 </main>
-<script>
-const form=document.querySelector('form'), result=document.querySelector('#result')
-const money=n=>n.toLocaleString('vi-VN')+' đ'
-function update(){
- if(!form.checkValidity()){result.textContent='Kiểm tra các ô nhập. Dùng số nguyên, tỷ lệ từ 0 đến 100 và ít nhất 1 khách mỗi bàn.';return}
- const [yes,waiting,rate,size,extra,price]=Array.from(form.querySelectorAll('input'),i=>i.valueAsNumber)
- const expected=yes+Math.ceil(waiting*rate/100), tables=Math.ceil(expected/size), total=tables+extra
- const gap=Math.ceil((yes+waiting)/size)-total
- result.innerHTML='<strong>'+tables+' bàn chính</strong>'+expected+' khách dự kiến · '+(tables*size-expected)+' chỗ trống ở bàn chính<p>Thêm '+extra+' bàn dự phòng, tổng cộng '+total+' bàn ('+total*size+' chỗ).</p><hr>Tiền bàn chính<h2>'+money(tables*price)+'</h2>Nếu dùng hết bàn dự phòng<h2>'+money(total*price)+'</h2><hr>Nếu cả '+(yes+waiting)+' khách đều đến, '+(gap>0?'cần thêm '+gap+' bàn ngoài phương án trên.':'số bàn đã tính đủ chỗ.')
-}
-form.oninput=update
-form.onreset=()=>setTimeout(update,0)
-form.onsubmit=e=>e.preventDefault()
-update()
-</script></html>
+<footer class="wrap row"><span id="storage">Dữ liệu chỉ lưu trên trình duyệt này.</span><a href="https://ziulove.com/guide">Hướng dẫn tạo thiệp <svg><use href="#arrow"/></svg></a></footer>
+</body></html>
