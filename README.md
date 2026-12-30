@@ -1,4 +1,6 @@
-# Ziu Love · Sổ tay ngày cưới
+<p align="center"><a href="https://ziulove.com/"><img src="https://raw.githubusercontent.com/ZiuLove-VN/.github/main/assets/ziulove-logo.webp" width="240" alt="Ziu Love"></a></p>
+<h1 align="center">Wedding Kit · Sổ tay ngày cưới</h1>
+<p align="center"><strong><a href="https://github.com/ZiuLove-VN/ziulove-wedding-kit/archive/refs/heads/main.zip">Tải công cụ miễn phí</a></strong>　·　<a href="CHECKLIST.md">Checklist chốt tiệc</a>　·　<a href="https://ziulove.com/templates">Mẫu thiệp cưới</a></p>
 
 Bộ công cụ tiếng Việt giúp hai bạn ước tính số bàn tiệc, dự trù chi phí và chốt số khách với nhà hàng.
 
@@ -9,7 +11,7 @@ Bộ công cụ tiếng Việt giúp hai bạn ước tính số bàn tiệc, d�
 3. Điều chỉnh tỷ lệ khách chưa trả lời mà bạn dự đoán sẽ đến. Thử thêm mức 100% để biết cần chuẩn bị tối đa bao nhiêu bàn.
 4. Chọn **In / Lưu PDF** để giữ phương án trước khi đóng trang.
 
-[Checklist chốt tiệc](CHECKLIST.md) · [Mẫu thiệp cưới online](https://ziulove.com/templates)
+> **Mẹo** · Nếu tổ chức tiệc ở cả hai nhà, hãy tính và lưu PDF riêng cho từng buổi để tránh cộng trùng khách.
 
 ## Ví dụ tính bàn
 
